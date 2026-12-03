@@ -222,18 +222,23 @@ function carrusel(raiz, alCambiar) {
     ir(i);
   };
   pista.addEventListener('pointerup', soltar); pista.addEventListener('pointercancel', soltar);
-  pista.addEventListener('click', e => { if (movio) { e.stopPropagation(); e.preventDefault(); } }, true);
+  pista.addEventListener('click', e => { if (movio) { e.stopImmediatePropagation(); e.preventDefault(); movio = false; } }, true);
   return { ir, actual, pista, figs };
 }
 /* ---------------- visor genérico: foto completa, zoom al tocar ---------------- */
 const visor = (() => {
   const v = document.querySelector('.visor'); if (!v) return null;
   const pista = v.querySelector('.pista-v'), num = v.querySelector('.top b'), tot = v.querySelector('.top i');
-  let figs = [], ySc = 0, abierto = false;
-  const actual = () => Math.round(pista.scrollLeft / Math.max(1, pista.clientWidth));
-  const ir = i => { i = Math.max(0, Math.min(figs.length - 1, i)); sinZoom(); pista.scrollTo({ left: i * pista.clientWidth, behavior: 'smooth' }); };
+  let figs = [], ySc = 0, abierto = false, cur = 0, tSnap = 0, yendo = false;
+  const actual = () => cur;
+  const ir = i => {
+    i = Math.max(0, Math.min(figs.length - 1, i)); cur = i; sinZoom(); num.textContent = i + 1; [i - 1, i, i + 1].forEach(cargar);
+    yendo = true; pista.style.scrollSnapType = 'none'; clearTimeout(tSnap);
+    pista.scrollTo({ left: i * pista.clientWidth, behavior: 'smooth' });
+    tSnap = setTimeout(() => { yendo = false; pista.style.scrollSnapType = ''; pista.scrollLeft = cur * pista.clientWidth; }, 520);
+  };
   const cargar = i => { const im = figs[i]?.querySelector('img'); if (im && !im.getAttribute('src')) im.src = im.dataset.src; };
-  pista.addEventListener('scroll', () => { const i = actual(); num.textContent = i + 1; cargar(i); cargar(i + 1); cargar(i - 1); }, { passive: true });
+  pista.addEventListener('scroll', () => { if (yendo || arr?.raton) return; const i = Math.round(pista.scrollLeft / Math.max(1, pista.clientWidth)); if (i !== cur) { cur = i; num.textContent = i + 1; } cargar(i); cargar(i + 1); cargar(i - 1); }, { passive: true });
   function sinZoom() { figs.forEach(f => f.classList.remove('z', 'mueve')); pista.classList.remove('zoom'); }
   // zoom: tocar la foto; con zoom, arrastrar mueve la foto
   let zx = 0, zy = 0, arr = null, movio = false;
@@ -250,7 +255,7 @@ const visor = (() => {
   });
   pista.addEventListener('pointerup', e => {
     if (!arr) return; const f = arr.f, im = f.querySelector('img'); f.classList.remove('mueve');
-    if (arr.raton && !f.classList.contains('z')) { pista.style.scrollSnapType = ''; if (movio) { const d = pista.scrollLeft - arr.s0; let i = Math.round(arr.s0 / pista.clientWidth); if (Math.abs(d) > 60) i += d > 0 ? 1 : -1; ir(i); arr = null; return; } }
+    if (arr.raton && !f.classList.contains('z')) { if (movio) { const d = pista.scrollLeft - arr.s0; let i = cur; if (Math.abs(d) > 60) i += d > 0 ? 1 : -1; arr = null; ir(i); return; } pista.style.scrollSnapType = ''; }
     if (!movio) {
       if (f.classList.contains('z')) sinZoom();
       else { const r = im.getBoundingClientRect(); zx = (e.clientX - r.left) / r.width * 100; zy = (e.clientY - r.top) / r.height * 100; im.style.transformOrigin = `${zx}% ${zy}%`; f.classList.add('z'); pista.classList.add('zoom'); }
@@ -261,7 +266,7 @@ const visor = (() => {
   function abrir(lista, i = 0) {
     pista.innerHTML = '';
     figs = lista.map(it => { const f = document.createElement('figure'); const im = document.createElement('img'); im.dataset.src = it.src; im.alt = it.alt || ''; im.draggable = false; if (it.w) { im.width = it.w; im.height = it.h; } f.appendChild(im); pista.appendChild(f); return f; });
-    tot.textContent = figs.length; num.textContent = i + 1;
+    tot.textContent = figs.length; num.textContent = i + 1; cur = i;
     v.hidden = false; ySc = scrollY; document.body.style.cssText = `position:fixed;top:-${ySc}px;left:0;right:0`; abierto = true;
     requestAnimationFrame(() => { v.classList.add('on'); [i - 1, i, i + 1].forEach(cargar); pista.scrollLeft = i * pista.clientWidth; v.querySelector('.cerrar').focus(); });
   }
@@ -292,7 +297,7 @@ const visor = (() => {
   puntos[0]?.classList.add('on');
   api.figs.forEach(f => { const im = f.querySelector('img'); const ok = () => f.classList.add('ok'); if (im.complete && im.naturalWidth) ok(); else im.addEventListener('load', ok); });
   const lista = api.figs.map(f => { const im = f.querySelector('img'); return { src: im.getAttribute('src').replace('-c.webp', '.webp'), alt: im.alt, w: 1280, h: 853 }; });
-  api.figs.forEach((f, i) => f.addEventListener('click', () => visor?.abrir(lista, i)));
+  api.pista.addEventListener('click', () => visor?.abrir(lista, api.actual()));
   document.querySelector('[data-visor]')?.addEventListener('click', () => visor?.abrir(lista, api.actual()));
 })();
 
@@ -319,7 +324,7 @@ const visor = (() => {
     m.innerHTML = '';
     lista.slice(0, 5).forEach((it, i) => {
       const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Ver foto ${i + 1}: ${it.alt}`);
-      const im = new Image(); im.alt = ''; im.decoding = 'async'; im.draggable = false; im.src = i === 0 ? it.src : it.th;
+      const im = new Image(); im.alt = ''; im.decoding = 'async'; im.draggable = false; im.width = it.w; im.height = it.h; if (i > 0) im.loading = 'lazy'; im.src = i === 0 ? it.src : it.th;
       const ok = () => b.classList.add('ok'); im.addEventListener('load', ok); if (im.complete && im.naturalWidth) ok();
       b.appendChild(im);
       if (i === 4 && lista.length > 5) { const s = document.createElement('span'); s.className = 'mas'; s.textContent = `+${lista.length - 5}`; b.appendChild(s); }
