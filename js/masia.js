@@ -64,7 +64,7 @@ const PARADAS = [
   { id: 'huerta', t: 'Huerta orgánica', s: 'Enfrente', d: 'La huerta orgánica de Lomas está enfrente: lo que cosechan termina en el desayuno.', img: 'w-huerta', ic: 'M12 21v-9M12 12c0-4 3-7 8-7 0 4-3 7-8 7zM12 15c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z',
     D: [895, 275, 40, 6, 'start'], M: [292, 353] },
   { id: 'parrilla', t: 'Parrilla del deck', s: 'Con cargo', cargo: true, d: 'La parrilla del deck, para un asado con verduras de la huerta. Tiene un cargo adicional.', img: 'w-parrilla', ic: 'M4 10h16a8 8 0 0 1-16 0zM8 18l-2 3.5M16 18l2 3.5M8 7c0-1.4 1-1.6 1-3M12 7c0-1.4 1-1.6 1-3M16 7c0-1.4 1-1.6 1-3',
-    D: [760, 445, 36, 26, 'start'], M: [150, 392] },
+    D: [712, 468, 34, 24, 'start'], M: [150, 392] },
   { id: 'playa', t: 'La playa', s: 'A 7 cuadras', cargo: true, d: 'El mar está a siete cuadras. En bici es un paseo, y a la vuelta te espera la pileta.', img: 'w-playa', ic: 'M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0M2 15.5c2.5-1.5 5-1.5 7.5 0s5 1.5 7.5 0 3.5-1 5-.5M2 20c2.5-1.5 5-1.5 7.5 0s5 1.5 7.5 0 3.5-1 5-.5M12 2.5V4M6.6 4.6l1 1M17.4 4.6l-1 1',
     D: [300, 476, -40, 46, 'end'], M: [41, 251] },
 ];
@@ -134,7 +134,7 @@ const LAGO = {
     if (actual >= 0) paradas[actual]?.g.classList.add('hecha');
     actual = i; marcar(i);
     const p = PARADAS[i];
-    if (!celu.matches) { const vbw = +L.vb.split(' ')[2]; ficha.style.setProperty('--fx', (paradas[i].x < L.c[0] ? 64 : 36) + '%'); } else ficha.style.removeProperty('--fx');
+    if (!celu.matches) { const vbw = +L.vb.split(' ')[2]; ficha.style.setProperty('--fx', (paradas[i].x < L.c[0] ? 62 : 40) + '%'); } else ficha.style.removeProperty('--fx');
     const fig = ficha.querySelector('figure'), img = fig.querySelector('img');
     fig.classList.remove('ok'); img.classList.remove('ok');
     img.onload = () => { img.classList.add('ok'); fig.classList.add('ok'); };
@@ -145,6 +145,7 @@ const LAGO = {
     ficha.querySelector('p').textContent = p.d;
     ficha.querySelector('nav span').textContent = `${i + 1} / ${PARADAS.length}`;
     if (!ficha.classList.contains('on')) { ficha.classList.add('on'); esc.classList.add('con-ficha'); }
+    if (matchMedia('(max-height: 520px) and (orientation: landscape)').matches && !arrastrando) setTimeout(() => ficha.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 250);
     else { ficha.animate([{ transform: 'scale(.96)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.3,1.4,.5,1)' }); }
   }
   function irA(i) { soltarPista(); viaje = [...paradas[i].w]; tgt = viaje; abrir(i); }
@@ -248,7 +249,7 @@ function carrusel(raiz, alCambiar) {
   document.querySelector('[data-visor]')?.addEventListener('click', () => abrir(api.actual()));
   v.querySelector('.cerrar').addEventListener('click', () => cerrar());
   v.querySelector('[data-cerrar]').addEventListener('click', e => { e.preventDefault(); cerrar('#noches'); });
-  v.addEventListener('click', e => { const el = document.elementFromPoint(e.clientX, e.clientY); if (el && (el.tagName === 'FIGURE' || el.classList.contains('pista-v'))) cerrar(); });
+  v.addEventListener('click', e => { const el = document.elementFromPoint(e.clientX, e.clientY); if (!el || el.closest('button, a')) return; if (el.tagName === 'IMG') { const r = el.getBoundingClientRect(), k = Math.min(r.width / el.naturalWidth, r.height / el.naturalHeight) || 1, w = el.naturalWidth * k, h = el.naturalHeight * k, x0 = r.left + (r.width - w) / 2, y0 = r.top + (r.height - h) / 2; if (e.clientX >= x0 && e.clientX <= x0 + w && e.clientY >= y0 && e.clientY <= y0 + h) return; } cerrar(); });
   document.addEventListener('keydown', e => { if (!v.classList.contains('on')) return; if (e.key === 'Escape') cerrar(); if (e.key === 'ArrowRight') vapi.ir(vapi.actual() + 1); if (e.key === 'ArrowLeft') vapi.ir(vapi.actual() - 1); });
 })();
 
@@ -261,7 +262,7 @@ function carrusel(raiz, alCambiar) {
   let base = new Date(hoy.getFullYear(), hoy.getMonth(), 1), lleg = null, sal = null, suites = 1, pers = 2;
   const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const DIA = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
-  const cuantos = () => celu.matches ? 1 : 2;
+  const cuantos = () => matchMedia('(max-width: 767px)').matches ? 1 : 2;
   const fmt = d => `${DIA[d.getDay()]} ${d.getDate()} ${MES[d.getMonth()].slice(0, 3)}`;
   const dd = d => `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
   const noches = () => lleg && sal ? Math.round((sal - lleg) / 864e5) : 0;
