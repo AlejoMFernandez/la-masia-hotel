@@ -1,5 +1,5 @@
 const html = document.documentElement;
-const celu = matchMedia('(max-width: 767px)');
+const celu = matchMedia('(max-width: 767px), (max-height: 520px) and (orientation: landscape)');
 const tipoHero = document.body.dataset.hero;
 
 /* ---------------- intro ---------------- */
@@ -53,19 +53,19 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
 /* ---------------- WOW: el lago ---------------- */
 const PARADAS = [
-  { id: 'pileta', t: 'Pileta y deck', s: 'Incluido', d: 'La pileta central de La Masía, con el deck de madera mirando al lago. Es de los huéspedes de las cuatro suites.', img: 'w-pileta', ic: 'M3 16c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0M3 20c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0M8 13V6a2 2 0 0 1 4 0M16 13V6a2 2 0 0 0-4 0M8 9h8',
+  { id: 'pileta', t: 'Pileta y deck', s: 'Incluido', d: 'La pileta de La Masía, con deck de madera mirando al lago. Es solo para los huéspedes de las cuatro suites.', img: 'w-pileta', ic: 'M3 16c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0M3 20c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0M8 13V6a2 2 0 0 1 4 0M16 13V6a2 2 0 0 0-4 0M8 9h8',
     D: [150, 205, -40, 6, 'end'], M: [60, 78] },
-  { id: 'desayuno', t: 'Desayuno casero', s: 'Incluido', d: 'Casero y todas las mañanas, con opción sin gluten y productos de la huerta orgánica de Lomas de San Vicente.', img: 'w-desayuno', ic: 'M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2.5 2.5 0 0 1 0 5h-2M8 3.5v2.5M12 3.5v2.5',
+  { id: 'desayuno', t: 'Desayuno casero', s: 'Incluido', d: 'Casero, todas las mañanas, con opción sin gluten y cosas de la huerta orgánica de Lomas.', img: 'w-desayuno', ic: 'M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2.5 2.5 0 0 1 0 5h-2M8 3.5v2.5M12 3.5v2.5',
     D: [325, 90, 0, -60, 'middle'], M: [190, 28] },
-  { id: 'kayak', t: 'Kayak', s: 'Incluido', d: 'Los kayaks esperan en la orilla del lago: salís a remar cuando quieras, y al atardecer es otro lago.', img: 'w-kayak', ic: 'M2 13c4 3 16 3 20 0-4-3-16-3-20 0zM6 5l12 15M5 4l1.6-.8.9 1.6-1.6.8z',
+  { id: 'kayak', t: 'Kayak', s: 'Incluido', d: 'Los kayaks esperan en la orilla: salís a remar cuando quieras. Al atardecer es otro lago.', img: 'w-kayak', ic: 'M2 13c4 3 16 3 20 0-4-3-16-3-20 0zM6 5l12 15M5 4l1.6-.8.9 1.6-1.6.8z',
     D: [600, 76, 0, -58, 'middle'], M: [318, 108] },
-  { id: 'bicis', t: 'Bicicletas', s: 'Incluido', d: 'Bicis para recorrer las 54 hectáreas de Lomas de San Vicente y salir hasta la playa.', img: 'w-bicis', ic: 'M9 17.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M22 17.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M5.5 17.5 9 10h6l3.5 7.5M9 10l3 7.5H5.5M14 6h2.5L15 10',
+  { id: 'bicis', t: 'Bicicletas', s: 'Incluido', d: 'Bicis para recorrer las 54 hectáreas de Lomas de San Vicente y llegar a la playa.', img: 'w-bicis', ic: 'M9 17.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M22 17.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M5.5 17.5 9 10h6l3.5 7.5M9 10l3 7.5H5.5M14 6h2.5L15 10',
     D: [808, 106, 34, -36, 'start'], M: [333, 219] },
-  { id: 'huerta', t: 'Huerta orgánica', s: 'Enfrente', d: 'La huerta de Lomas está enfrente: lo que cosechan termina en el desayuno y en las ensaladas del asado.', img: 'w-huerta', ic: 'M12 21v-9M12 12c0-4 3-7 8-7 0 4-3 7-8 7zM12 15c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z',
+  { id: 'huerta', t: 'Huerta orgánica', s: 'Enfrente', d: 'La huerta orgánica de Lomas está enfrente: lo que cosechan termina en el desayuno.', img: 'w-huerta', ic: 'M12 21v-9M12 12c0-4 3-7 8-7 0 4-3 7-8 7zM12 15c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z',
     D: [895, 275, 40, 6, 'start'], M: [292, 353] },
-  { id: 'parrilla', t: 'Parrilla del deck', s: 'Con cargo', cargo: true, d: 'La parrilla central del deck, para un asado con verduras de la huerta. Se usa con un cargo adicional.', img: 'w-parrilla', ic: 'M4 10h16a8 8 0 0 1-16 0zM8 18l-2 3.5M16 18l2 3.5M8 7c0-1.4 1-1.6 1-3M12 7c0-1.4 1-1.6 1-3M16 7c0-1.4 1-1.6 1-3',
+  { id: 'parrilla', t: 'Parrilla del deck', s: 'Con cargo', cargo: true, d: 'La parrilla del deck, para un asado con verduras de la huerta. Tiene un cargo adicional.', img: 'w-parrilla', ic: 'M4 10h16a8 8 0 0 1-16 0zM8 18l-2 3.5M16 18l2 3.5M8 7c0-1.4 1-1.6 1-3M12 7c0-1.4 1-1.6 1-3M16 7c0-1.4 1-1.6 1-3',
     D: [760, 445, 36, 26, 'start'], M: [150, 392] },
-  { id: 'playa', t: 'La playa', s: 'A 7 cuadras', cargo: true, d: 'El mar está a siete cuadras. En bici es un paseo; a la vuelta, la pileta te espera.', img: 'w-playa', ic: 'M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0M2 15.5c2.5-1.5 5-1.5 7.5 0s5 1.5 7.5 0 3.5-1 5-.5M2 20c2.5-1.5 5-1.5 7.5 0s5 1.5 7.5 0 3.5-1 5-.5M12 2.5V4M6.6 4.6l1 1M17.4 4.6l-1 1',
+  { id: 'playa', t: 'La playa', s: 'A 7 cuadras', cargo: true, d: 'El mar está a siete cuadras. En bici es un paseo, y a la vuelta te espera la pileta.', img: 'w-playa', ic: 'M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0M2 15.5c2.5-1.5 5-1.5 7.5 0s5 1.5 7.5 0 3.5-1 5-.5M2 20c2.5-1.5 5-1.5 7.5 0s5 1.5 7.5 0 3.5-1 5-.5M12 2.5V4M6.6 4.6l1 1M17.4 4.6l-1 1',
     D: [300, 476, -40, 46, 'end'], M: [41, 251] },
 ];
 const LAGO = {
@@ -134,6 +134,7 @@ const LAGO = {
     if (actual >= 0) paradas[actual]?.g.classList.add('hecha');
     actual = i; marcar(i);
     const p = PARADAS[i];
+    if (!celu.matches) { const vbw = +L.vb.split(' ')[2]; ficha.style.setProperty('--fx', (paradas[i].x < L.c[0] ? 64 : 36) + '%'); } else ficha.style.removeProperty('--fx');
     const fig = ficha.querySelector('figure'), img = fig.querySelector('img');
     fig.classList.remove('ok'); img.classList.remove('ok');
     img.onload = () => { img.classList.add('ok'); fig.classList.add('ok'); };
@@ -174,7 +175,7 @@ const LAGO = {
       const da = ((a - ang + 540) % 360) - 180; ang += da * .12;
       if (t - ultEstela > 130) { ultEstela = t; const c = el('circle', { cx: pos[0], cy: pos[1], r: 14 }, estela); setTimeout(() => c.remove(), 1400); }
       dibujarKayak();
-      if (!viaje) paradas.forEach((p, i) => { if (Math.hypot(p.w[0] - pos[0], p.w[1] - pos[1]) < (celu.matches ? 34 : 44)) abrir(i); });
+      if (!viaje) paradas.forEach((p, i) => { if (Math.hypot(p.x - pos[0], p.y - pos[1]) < (celu.matches ? 58 : 76)) abrir(i); });
     } else if (!tocado) {
       kayak.setAttribute('transform', `translate(${pos[0]} ${pos[1] + Math.sin(t / 420) * 2}) rotate(${ang + Math.sin(t / 700) * 3})`);
     } else viaje = null;
@@ -247,7 +248,7 @@ function carrusel(raiz, alCambiar) {
   document.querySelector('[data-visor]')?.addEventListener('click', () => abrir(api.actual()));
   v.querySelector('.cerrar').addEventListener('click', () => cerrar());
   v.querySelector('[data-cerrar]').addEventListener('click', e => { e.preventDefault(); cerrar('#noches'); });
-  v.addEventListener('click', e => { if (e.target.tagName === 'FIGURE') cerrar(); });
+  v.addEventListener('click', e => { const el = document.elementFromPoint(e.clientX, e.clientY); if (el && (el.tagName === 'FIGURE' || el.classList.contains('pista-v'))) cerrar(); });
   document.addEventListener('keydown', e => { if (!v.classList.contains('on')) return; if (e.key === 'Escape') cerrar(); if (e.key === 'ArrowRight') vapi.ir(vapi.actual() + 1); if (e.key === 'ArrowLeft') vapi.ir(vapi.actual() - 1); });
 })();
 
@@ -325,7 +326,7 @@ function carrusel(raiz, alCambiar) {
   celu.addEventListener('change', pintar);
   pintar();
   const bn = sec.querySelector('.barra-n');
-  if (bn) new IntersectionObserver(es => bn.classList.toggle('on', es[0].isIntersecting), { threshold: .25 }).observe(sec.querySelector('.cal'));
+  if (bn) { const vis = { cal: false, res: false }; const io2 = new IntersectionObserver(es => { es.forEach(e => vis[e.target.classList.contains('cal') ? 'cal' : 'res'] = e.isIntersecting); bn.classList.toggle('on', vis.cal && !vis.res); }, { threshold: .15 }); io2.observe(sec.querySelector('.cal')); io2.observe(sec.querySelector('.resumen')); }
 })();
 
 /* ---------------- mapa con el pin anclado ---------------- */
