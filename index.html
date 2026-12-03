@@ -15,7 +15,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('con-intro')</script>
 <link rel="preload" href="fonts/cinzel-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/masia.css?v=4">
+<link rel="stylesheet" href="css/masia.css?v=5">
 </head>
 <body data-hero="a">
 <div class="intro intro-a" aria-hidden="true"><div class="iso-i"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g fill="currentColor"><path d="M0 0A11 11 0 0 1 0-22A5.5 5.5 0 0 1 0-11A5.5 5.5 0 0 0 0 0Z"/><path transform="rotate(90)" d="M0 0A11 11 0 0 1 0-22A5.5 5.5 0 0 1 0-11A5.5 5.5 0 0 0 0 0Z"/><path transform="rotate(180)" d="M0 0A11 11 0 0 1 0-22A5.5 5.5 0 0 1 0-11A5.5 5.5 0 0 0 0 0Z"/><path transform="rotate(270)" d="M0 0A11 11 0 0 1 0-22A5.5 5.5 0 0 1 0-11A5.5 5.5 0 0 0 0 0Z"/></g></svg></div><span class="gota"></span><span class="aro"></span><span class="aro"></span><span class="aro"></span></div>
@@ -31,6 +31,24 @@
 <div class="acciones" style="--d:2"><a class="btn" href="#noches">Elegí tus noches</a><a class="link" href="#suites">Ver las suites</a></div>
 <p class="donde" style="--d:3">Lomas de San Vicente · Punta del Este</p></div>
 </section>
+
+<section class="sec noches" id="noches"><div class="ancho">
+<div class="cab rv"><p class="kicker">Reservá directo</p><h2>Tus noches en La Masía.</h2><p>Tocá el día que llegás y el día que te vas. La consulta sale por WhatsApp con las fechas escritas, directo con la casa.</p></div>
+<div class="grilla">
+<div class="cal rv"><div class="nav"><button class="m-ant" aria-label="Mes anterior">‹</button><p class="ayuda">Elegí el día de llegada</p><button class="m-sig" aria-label="Mes siguiente">›</button></div><div class="meses"></div></div>
+<div class="resumen rv" aria-live="polite">
+<p class="k">Tu estadía</p>
+<p class="fechas">Elegí llegada y salida</p>
+<div class="cant"><div>Suites<span class="paso"><button data-d="s" data-v="-1" aria-label="Una suite menos">−</button><output id="n-s">1</output><button data-d="s" data-v="1" aria-label="Una suite más">+</button></span></div>
+<div>Personas<span class="paso"><button data-d="p" data-v="-1" aria-label="Una persona menos">−</button><output id="n-p">2</output><button data-d="p" data-v="1" aria-label="Una persona más">+</button></span></div></div>
+<div class="lineas"><div><span class="l-s">Suite · 0 noches</span><b>USD [TARIFA]</b></div><div><span class="l-d">Desayuno casero</span><b class="inc">Incluido</b></div><div><span>Pileta, bicis y kayak</span><b class="inc">Incluido</b></div><div><span>Parrilla del deck</span><b>con cargo</b></div></div>
+<div class="total"><span>Total estimado</span><b class="t">—</b></div>
+<a class="btn" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">Pedir por WhatsApp</a>
+<small>La tarifa y la disponibilidad las confirma La Masía por WhatsApp.</small>
+</div>
+</div>
+<div class="barra-n" aria-hidden="true"><span class="bn-t">Elegí llegada y salida</span><a class="btn bn-wa" href="#" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">Pedir</a></div>
+</div></section>
 
 <section class="sec suites" id="suites"><div class="ancho">
 <div class="cab rv"><p class="kicker">Las suites</p><h2>Cuatro suites en una casa de piedra.</h2><p>Dos miran a la pileta y dos al jardín. Todas con cama king, baño privado y ventanal al campo.</p></div>
@@ -52,32 +70,20 @@
 </div>
 </div></div></section>
 
-<section class="wow" id="lago">
-<div class="wow-cab rv"><p class="kicker">La estadía incluye</p><h2>Todo esto viene con la llave.</h2><p>Desayuno casero, pileta, bicis y kayak, sin cargo. Agarrá el kayak, remá el lago y mirá qué hay en cada orilla.</p></div>
-<div class="escena rv"><svg aria-label="El lago de La Masía con lo que incluye la estadía"></svg>
-<div class="pista">Arrastrá el kayak</div>
-<div class="vacia" aria-hidden="true"><svg viewBox="-40 -14 80 28"><path d="M-38,0 C-22,-11 22,-11 38,0 C22,11 -22,11 -38,0Z" fill="#B8322D"/></svg><span>Remá hasta una orilla<br>y acá aparece qué hay.</span></div>
-<div class="ficha" aria-live="polite"><figure><img alt="" width="760" height="475" decoding="async"><span class="sello">Incluido</span></figure><div class="txt"><h3>Pileta</h3><p></p></div><nav><button class="ant" aria-label="Anterior">‹</button><span>1 / 7</span><button class="sig" aria-label="Siguiente">›</button></nav></div>
-</div>
-</section>
-
-<section class="sec noches" id="noches"><div class="ancho">
-<div class="cab rv"><p class="kicker">Reservá directo</p><h2>Tus noches en La Masía.</h2><p>Tocá el día que llegás y el día que te vas. La consulta sale por WhatsApp con las fechas escritas, directo con la casa.</p></div>
-<div class="grilla">
-<div class="cal rv"><div class="nav"><button class="m-ant" aria-label="Mes anterior">‹</button><p class="ayuda">Elegí el día de llegada</p><button class="m-sig" aria-label="Mes siguiente">›</button></div><div class="meses"></div></div>
-<div class="resumen rv" aria-live="polite">
-<p class="k">Tu estadía</p>
-<p class="fechas">Elegí llegada y salida</p>
-<div class="cant"><div>Suites<span class="paso"><button data-d="s" data-v="-1" aria-label="Una suite menos">−</button><output id="n-s">1</output><button data-d="s" data-v="1" aria-label="Una suite más">+</button></span></div>
-<div>Personas<span class="paso"><button data-d="p" data-v="-1" aria-label="Una persona menos">−</button><output id="n-p">2</output><button data-d="p" data-v="1" aria-label="Una persona más">+</button></span></div></div>
-<div class="lineas"><div><span class="l-s">Suite · 0 noches</span><b>USD [TARIFA]</b></div><div><span class="l-d">Desayuno casero</span><b class="inc">Incluido</b></div><div><span>Pileta, bicis y kayak</span><b class="inc">Incluido</b></div><div><span>Parrilla del deck</span><b>con cargo</b></div></div>
-<div class="total"><span>Total estimado</span><b class="t">—</b></div>
-<a class="btn" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">Pedir por WhatsApp</a>
-<small>La tarifa y la disponibilidad las confirma La Masía por WhatsApp.</small>
-</div>
-</div>
-<div class="barra-n" aria-hidden="true"><span class="bn-t">Elegí llegada y salida</span><a class="btn bn-wa" href="#" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">Pedir</a></div>
+<section class="sec incluye" id="incluye"><div class="ancho">
+<div class="cab rv"><p class="kicker">La estadía incluye</p><h2>Todo esto viene con la llave.</h2><p>Desayuno casero, pileta, bicis y kayak, sin cargo. Y alrededor, la huerta, el lago y el mar.</p></div>
+<div class="inc-grid rv" data-fila><article class="inc-c i1"><figure><img src="img/i-pileta.webp" width="900" height="675" alt="Pileta y deck" loading="lazy" decoding="async" draggable="false"><span class="sello">Incluido</span></figure><div class="t"><h3>Pileta y deck</h3><p>La pileta de la casa, con deck de madera mirando al lago.</p></div></article><article class="inc-c i2"><figure><img src="img/i-desayuno.webp" width="900" height="675" alt="Desayuno casero" loading="lazy" decoding="async" draggable="false"><span class="sello">Incluido</span></figure><div class="t"><h3>Desayuno casero</h3><p>Todas las mañanas, con opción sin gluten y cosas de la huerta.</p></div></article><article class="inc-c i3"><figure><img src="img/i-kayak.webp" width="900" height="675" alt="Kayak" loading="lazy" decoding="async" draggable="false"><span class="sello">Incluido</span></figure><div class="t"><h3>Kayak</h3><p>Los kayaks esperan en la orilla del lago para salir a remar.</p></div></article><article class="inc-c i4"><figure><div class="ilu" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 17.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M22 17.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M5.5 17.5 9 10h6l3.5 7.5M9 10l3 7.5H5.5M14 6h2.5L15 10"/></svg></div><span class="sello">Incluido</span></figure><div class="t"><h3>Bicicletas</h3><p>Para recorrer las 54 hectáreas de Lomas y llegar a la playa.</p></div></article><article class="inc-c i5"><figure><img src="img/i-huerta.webp" width="900" height="675" alt="Huerta orgánica" loading="lazy" decoding="async" draggable="false"><span class="sello cargo">Enfrente</span></figure><div class="t"><h3>Huerta orgánica</h3><p>La huerta de Lomas: lo que cosechan llega al desayuno.</p></div></article><article class="inc-c i6"><figure><img src="img/i-parrilla.webp" width="900" height="675" alt="Parrilla del deck" loading="lazy" decoding="async" draggable="false"><span class="sello cargo">Con cargo</span></figure><div class="t"><h3>Parrilla del deck</h3><p>Para un asado con verduras de la huerta, a pedido.</p></div></article><article class="inc-c i7"><figure><img src="img/i-playa.webp" width="900" height="675" alt="La playa" loading="lazy" decoding="async" draggable="false"><span class="sello cargo">A 7 cuadras</span></figure><div class="t"><h3>La playa</h3><p>El mar está a siete cuadras; en bici es un paseo.</p></div></article></div>
 </div></section>
+
+<section class="sec galeria" id="galeria"><div class="ancho">
+<div class="cab rv"><p class="kicker">Galería</p><h2>La casa, foto por foto.</h2></div>
+<div class="chips rv" role="tablist" aria-label="Lugares de la casa"><button class="chip on" data-g="todo">Todas <span>35</span></button><button class="chip" data-g="casa">La casa <span>10</span></button><button class="chip" data-g="pileta">Pileta y deck <span>6</span></button><button class="chip" data-g="living">Living y comedor <span>6</span></button><button class="chip" data-g="desayuno">Desayuno <span>5</span></button><button class="chip" data-g="lago">Lago y campo <span>8</span></button></div>
+<div class="mosaico rv" data-mosaico></div>
+<div class="gal-pie"><button class="btn" data-ver-todas>Ver las 35 fotos</button></div>
+</div>
+<script type="application/json" id="gal-data">{"casa": [["g-casa-01", 1280, 854], ["g-casa-02", 1280, 852], ["g-casa-03", 1280, 852], ["g-casa-04", 1280, 854], ["g-casa-05", 1280, 854], ["g-casa-06", 1280, 853], ["g-casa-07", 1280, 854], ["g-casa-08", 675, 900], ["g-casa-09", 675, 900], ["g-casa-10", 1280, 852]], "pileta": [["g-pileta-01", 1280, 854], ["g-pileta-02", 1280, 854], ["g-pileta-03", 1200, 900], ["g-pileta-04", 1280, 854], ["g-pileta-05", 675, 900], ["g-pileta-06", 675, 900]], "living": [["g-living-01", 1280, 854], ["g-living-02", 675, 900], ["g-living-03", 675, 900], ["g-living-04", 675, 900], ["g-living-05", 675, 900], ["g-living-06", 1200, 900]], "desayuno": [["g-desayuno-01", 1280, 854], ["g-desayuno-02", 1280, 854], ["g-desayuno-03", 601, 900], ["g-desayuno-04", 1280, 854], ["g-desayuno-05", 1280, 854]], "lago": [["g-lago-01", 1280, 852], ["g-lago-02", 1280, 720], ["g-lago-03", 675, 900], ["g-lago-04", 675, 900], ["g-lago-05", 675, 900], ["g-lago-06", 675, 900], ["g-lago-07", 675, 900], ["g-lago-08", 675, 900]]}</script>
+<script type="application/json" id="gal-nombres">{"casa": "La casa", "pileta": "Pileta y deck", "living": "Living y comedor", "desayuno": "Desayuno", "lago": "Lago y campo"}</script>
+</section>
 
 <section class="sec llegar" id="llegar"><div class="ancho">
 <div class="cab rv"><p class="kicker">Cómo llegar</p><h2>Ruta 10, kilómetro 170,5.</h2></div>
@@ -91,11 +97,11 @@
 </div></div></div></section>
 </main>
 
-<div class="visor" role="dialog" aria-modal="true" aria-label="Fotos de las suites" hidden>
-<div class="top"><span><b>1</b> / 12</span><button class="cerrar" aria-label="Cerrar">×</button></div>
-<div class="pista-v"><figure><img data-src="img/s-01.webp" alt="Suite con cama king y vista al jardín" width="1280" height="853"></figure><figure><img data-src="img/s-02.webp" alt="Suite con mesa de luz y escritorio" width="1280" height="853"></figure><figure><img data-src="img/s-03.webp" alt="Suite mirando al lago" width="1280" height="853"></figure><figure><img data-src="img/s-04.webp" alt="El ventanal de la suite hacia el jardín" width="1280" height="853"></figure><figure><img data-src="img/s-05.webp" alt="Cama king con ropa de cama de lino" width="1280" height="853"></figure><figure><img data-src="img/s-06.webp" alt="Suite con salida al deck" width="1280" height="853"></figure><figure><img data-src="img/s-07.webp" alt="Suite luminosa con cortinas de lino" width="1280" height="853"></figure><figure><img data-src="img/s-08.webp" alt="Suite con ventanal de piso a techo" width="1280" height="853"></figure><figure><img data-src="img/s-09.webp" alt="Despertar con vista al lago" width="1280" height="853"></figure><figure><img data-src="img/s-10.webp" alt="Baño de piedra con doble bacha" width="1280" height="853"></figure><figure><img data-src="img/s-11.webp" alt="Baño con ducha de vidrio" width="1280" height="853"></figure><figure><img data-src="img/s-12.webp" alt="El deck de las suites" width="1280" height="853"></figure></div>
+<div class="visor" role="dialog" aria-modal="true" aria-label="Fotos" hidden>
+<div class="top"><span><b>1</b> / <i>1</i></span><button class="cerrar" aria-label="Cerrar">×</button></div>
+<div class="pista-v"></div>
 <button class="fl izq" aria-label="Foto anterior">‹</button><button class="fl der" aria-label="Foto siguiente">›</button>
-<div class="pie-v"><a class="btn" href="#noches" data-cerrar>Ver fechas</a></div>
+<div class="pie-v"><p class="ayuda-z">Tocá la foto para hacer zoom</p><a class="btn" href="#noches" data-cerrar>Ver fechas</a></div>
 </div>
 
 <footer class="pie-pag"><div class="ancho">
@@ -104,5 +110,5 @@
 <div><p>WhatsApp: <a href="https://wa.me/5491141850803" target="_blank" rel="noopener">+54 9 11 4185 0803</a><br>Instagram: <a href="https://www.instagram.com/lomasdesanvicente_uy/" target="_blank" rel="noopener">@lomasdesanvicente_uy</a></p></div>
 <p class="credito">Sitio desarrollado por <a href="https://alejomfernandez.com.ar" target="_blank" rel="noopener">Alejo Martín Fernández</a></p>
 </div></footer>
-<script type="module" src="js/masia.js?v=4"></script>
+<script type="module" src="js/masia.js?v=5"></script>
 </body></html>
